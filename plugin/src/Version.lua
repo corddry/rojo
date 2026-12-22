@@ -26,6 +26,19 @@ local function compare(a, b)
 	return 0
 end
 
+--[[
+	The prerelease part of a version suffix. Build metadata (from a `+` on,
+	as in `7.8.1+fork.1`) never affects precedence, so it is dropped.
+]]
+local function prereleaseOf(suffix: string?): string?
+	if suffix == nil then
+		return nil
+	end
+
+	local prerelease = string.gsub(suffix, "%+.*$", "")
+	return if prerelease == "" then nil else prerelease
+end
+
 local Version = {}
 
 --[[
@@ -52,8 +65,8 @@ function Version.compare(a, b)
 		return revision
 	end
 
-	local aPrerelease = if a[4] == "" then nil else a[4]
-	local bPrerelease = if b[4] == "" then nil else b[4]
+	local aPrerelease = prereleaseOf(a[4])
+	local bPrerelease = prereleaseOf(b[4])
 
 	-- If neither are prerelease, they are the same
 	if aPrerelease == nil and bPrerelease == nil then

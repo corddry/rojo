@@ -31,6 +31,8 @@ Making a new release? Simply add the new header with the version and date undern
 
 ## Unreleased
 
+* The plugin's update check ignores build metadata in its own version (a `+` suffix), so a build of the latest release is no longer told that this release is newer.
+
 * Protected the instance-tree web page with the managed source capability when managed synchronization is enabled.
 
 * Added opt-in managed Studio synchronization with source revisions, explicit refresh, exact connection acknowledgements, and persistent precision source holds.
